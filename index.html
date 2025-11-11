@@ -15,28 +15,18 @@
       background: #0f172a;
       color: #e2e8f0;
       font-family: 'Segoe UI', sans-serif;
-      min-height: 100dvh; /* ✅ Usa altura visível real */
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px;
+      padding: 8px 10px;
       overflow: hidden;
     }
 
-    #game-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 260px;
-      flex-shrink: 0;
-    }
-
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       text-align: center;
-      margin: 8px 0;
+      margin: 6px 0 10px;
       line-height: 1.2;
     }
 
@@ -45,15 +35,15 @@
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      width: 100%;
+      margin-bottom: 10px;
     }
 
     .info-box {
       background: #1e293b;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      min-width: 80px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      min-width: 75px;
       text-align: center;
     }
 
@@ -62,11 +52,12 @@
       background: #000;
       width: 240px;
       height: 400px;
+      margin: 10px 0;
     }
 
     #next-piece {
       width: 150px;
-      height: 110px;
+      height: 90px;
       background: #000;
       border: 2px solid #475569;
       display: flex;
@@ -76,36 +67,36 @@
       color: white;
       font-size: 0.85rem;
       padding: 4px;
+      margin-bottom: 12px;
     }
 
-    /* ✅ CONTROLES — agora com posição garantida */
+    /* ✅ CONTROLES EMBAIXO */
     #mobile-controls {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: 10px;
       width: 220px;
-      margin-top: 6px;
     }
 
     .control-btn {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       background: #334155;
       color: white;
       border: none;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 19px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+      box-shadow: 0 3px 5px rgba(0,0,0,0.4);
     }
 
     .control-btn:active {
       background: #475569;
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .left { grid-column: 1; grid-row: 2; }
@@ -144,28 +135,28 @@
 </head>
 <body>
   <h1>🧮 TETRIS MATEMÁTICO</h1>
-  <div id="game-container">
-    <div id="info">
-      <div class="info-box" id="score">Pontos: 0</div>
-      <div class="info-box" id="level">Nível: 1</div>
-      <div class="info-box" id="lines">Linhas: 0</div>
-    </div>
+  
+  <div id="info">
+    <div class="info-box" id="score">Pontos: 0</div>
+    <div class="info-box" id="level">Nível: 1</div>
+    <div class="info-box" id="lines">Linhas: 0</div>
+  </div>
 
-    <canvas id="board" width="240" height="400"></canvas>
+  <!-- ✅ PRÓXIMA PEÇA EM CIMA -->
+  <div id="next-piece">
+    <div>Próxima:</div>
+    <canvas id="next-canvas" width="80" height="30"></canvas>
+    <div id="next-equation">x + 1 = 2</div>
+  </div>
 
-    <div id="next-piece">
-      <div>Próxima:</div>
-      <canvas id="next-canvas" width="80" height="40"></canvas>
-      <div id="next-equation">x + 1 = 2</div>
-      <div id="next-solution">x = 1</div>
-    </div>
+  <canvas id="board" width="240" height="400"></canvas>
 
-    <div id="mobile-controls">
-      <button class="control-btn rotate" id="btn-rotate">🔄</button>
-      <button class="control-btn left" id="btn-left">◀️</button>
-      <button class="control-btn down" id="btn-down">⬇️</button>
-      <button class="control-btn right" id="btn-right">▶️</button>
-    </div>
+  <!-- ✅ CONTROLES EMBAIXO -->
+  <div id="mobile-controls">
+    <button class="control-btn rotate" id="btn-rotate">🔄</button>
+    <button class="control-btn left" id="btn-left">◀️</button>
+    <button class="control-btn down" id="btn-down">⬇️</button>
+    <button class="control-btn right" id="btn-right">▶️</button>
   </div>
 
   <div id="game-over">
@@ -376,7 +367,7 @@
       const nextCtx = nextCanvas.getContext('2d');
       nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
       const matrix = PIECES[player.nextPiece];
-      const blockSize = 14;
+      const blockSize = 12;
       const offsetX = (nextCanvas.width - matrix[0].length * blockSize) / 2;
       const offsetY = (nextCanvas.height - matrix.length * blockSize) / 2;
 
@@ -392,7 +383,6 @@
       }
 
       document.getElementById('next-equation').textContent = player.nextEquation.eq;
-      document.getElementById('next-solution').textContent = `x = ${player.nextEquation.sol}`;
     }
 
     function merge() {
